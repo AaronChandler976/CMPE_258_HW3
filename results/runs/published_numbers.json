@@ -1,0 +1,11 @@
+{
+ "_note": "Numbers copied from model cards / technical reports, with their stated settings.",
+ "SmolLM2-135M": {"source": "huggingface.co/HuggingFaceTB/SmolLM2-135M model card (lighteval, zero-shot unless stated)",
+   "HellaSwag": 42.1, "ARC (Average of Easy and Challenge)": 43.9, "MMLU (cloze)": 31.5, "GSM8K (5-shot)": 1.4},
+ "SmolLM2-360M": {"source": "huggingface.co/HuggingFaceTB/SmolLM2-360M model card (lighteval, zero-shot unless stated)",
+   "HellaSwag": 54.5, "ARC (Average of Easy and Challenge)": 53.0, "MMLU (cloze)": 35.8, "GSM8K (5-shot)": 3.2},
+ "Qwen2.5-0.5B": {"source": "Qwen2.5 Technical Report (arXiv 2412.15115), Table 5 and Sec. 5.1",
+   "MMLU (5-shot)": 47.5, "ARC-C (25-shot)": 35.6, "HellaSwag (10-shot)": 52.1, "GSM8K (4-shot)": 41.6},
+ "Qwen3-0.6B-Base": {"source": "Qwen3 Technical Report (arXiv 2505.09388), Table 8 and Sec. 3.3",
+   "MMLU (5-shot)": 52.81, "GSM8K (4-shot, CoT)": 59.59}
+}

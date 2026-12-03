@@ -1,0 +1,25 @@
+# HW3 task 1: part3/B2_laptop.yaml plus one added model (Qwen3-0.6B-Base). Same tasks, limits and scoring, except
+# GSM8K's generation budget is pinned to 256 new tokens (see the math group).
+# As run: one file per model in split_base/; the two Qwen models with batch_size 2 (batch 8 ran out of the
+# 15 GB of RAM) and their MMLU as a separate group. The SmolLM2 GSM8K jobs ran before the 256-token pin was
+# added; their generation_config sets no limit, so lm_eval's own 256 applied anyway (same setting).
+#   python -m nanolm.benchmarks run -c configs/hw3/B2_hw3.yaml
+name: hw3_base
+out_dir: outputs/hw3/benchmarks
+batch_size: 8
+device: auto
+models:
+  - {name: SmolLM2-135M,    hf: HuggingFaceTB/SmolLM2-135M, dtype: float32}
+  - {name: SmolLM2-360M,    hf: HuggingFaceTB/SmolLM2-360M, dtype: float32}
+  - {name: Qwen2.5-0.5B,    hf: Qwen/Qwen2.5-0.5B,          dtype: float32}
+  - {name: Qwen3-0.6B-Base, hf: Qwen/Qwen3-0.6B-Base,       dtype: float32}
+task_groups:
+  knowledge:
+    tasks: [arc_easy, arc_challenge, hellaswag, mmlu]
+    num_fewshot: 0
+    limit: 300
+  math:
+    tasks: [gsm8k]
+    num_fewshot: 5
+    limit: 100
+    gen_kwargs: max_new_tokens=256   # lm_eval's GSM8K budget; Qwen's generation_config.json otherwise raises it to 2048

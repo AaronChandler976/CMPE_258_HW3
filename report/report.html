@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CMPE 258 HW3 Report</title>
+<style>
+  @page { size: Letter; margin: 0.6in 0.65in 0.7in 0.65in; }
+  :root { --ink: #1a1a1a; --muted: #555; --rule: #1a1a1a; --line: #d4d4d4; --head: #f2f2f2; --accent: #1f4e8c; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Carlito", "Calibri", "Inter", sans-serif; font-size: 10.2pt; line-height: 1.33; color: var(--ink); margin: 0; background: #fff; }
+  h1 { font-size: 17pt; margin: 0 0 2px; font-weight: 700; letter-spacing: -0.1px; }
+  .byline { color: var(--muted); font-size: 10pt; margin-bottom: 10px; }
+  h2 { font-size: 12.5pt; margin: 14px 0 5px; padding-bottom: 2px; border-bottom: 1.2px solid var(--rule); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 10px 0 4px; break-after: avoid; }
+  p { margin: 0 0 6px; text-align: left; }
+  ol, ul { margin: 2px 0 6px; padding-left: 20px; }
+  li { margin-bottom: 2px; }
+  sup { line-height: 0; font-size: 70%; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.3pt; background: #f4f4f4; padding: 0 2px; border-radius: 2px; }
+  table { border-collapse: collapse; font-size: 9.2pt; margin: 4px 0 4px; width: 100%; }
+  tr { break-inside: avoid; }
+  th, td { border: 0.6pt solid var(--line); padding: 2px 5px; vertical-align: top; }
+  td:first-child { white-space: nowrap; }
+  th { background: var(--head); text-align: left; font-weight: 700; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.sub td { color: var(--muted); font-style: italic; }
+  .note { font-size: 9pt; color: var(--muted); margin: 2px 0 8px; }
+  figure { margin: 6px 0 8px; break-inside: avoid; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 9pt; color: #333; margin-top: 3px; }
+  figcaption b { color: var(--ink); }
+  .q { margin-bottom: 7px; }
+  .q b.lead { color: var(--ink); }
+  .keep { break-inside: avoid; }
+  .samples { font-size: 8.8pt; border-left: 2px solid var(--line); padding-left: 8px; margin: 4px 0 8px; }
+  .samples p { margin: 0 0 3px; }
+</style>
+</head>
+<body>
+
+<h1>CMPE 258 HW3 Report — Working with Modern LLMs (Part 3)</h1>
+<div class="byline">Aaron Chandler · CMPE 258, Fall 2026 · December 3, 2026</div>
+
+<h2>1. Question and hypothesis</h2>
+<p>Hypotheses, stated before running:</p>
+<ol>
+  <li><b>Evaluation.</b> Small models (≤ 0.6B) should be well above chance on easy log-likelihood tasks (ARC-Easy, HellaSwag) but near chance on MMLU and near zero on GSM8K, so those two benchmarks will barely separate them.</li>
+  <li><b>Scoring.</b> Our 60-line <code>mc_accuracy</code> should agree exactly with lm-evaluation-harness, and normalizing by tokens instead of characters should change a few percent of answers.</li>
+  <li><b>SFT.</b> A larger LoRA rank should lower the held-out answer loss a little, SFT should mostly change the format of answers (answer, then stop), and the benchmark scores should move by less than their standard error (no measurable alignment tax).</li>
+  <li><b>DPO.</b> Reward accuracy should rise above 0.5 for every β. A larger β ties the policy closer to the reference, so it should give larger reward margins but smaller changes to the text.</li>
+  <li><b>Architecture.</b> In a hybrid model, only the full-attention layers keep a KV cache, so its cache should be several times smaller than a full-attention model of the same size.</li>
+</ol>
+
+<h2>2. Setup</h2>
+<p>Every number comes from a run of the <code>nanolm</code> library (DeepDataMiningLearning commit <code>8418fc1</code>, no library code changed) or of lm-evaluation-harness 0.4.13, which <code>nanolm.benchmarks</code> drives. My additions are config files in <code>configs/hw3/</code> and analysis scripts. Everything ran on one cloud machine with <b>4 CPU cores, 15 GB of RAM and no GPU</b> (fp32, PyTorch 2.15.0, transformers 5.25), for about 26 hours in total.</p>
+<p><b>Task 1 (evaluation).</b> Four base models: SmolLM2-135M, SmolLM2-360M, Qwen2.5-0.5B and Qwen3-0.6B-Base. FineWeb bpb uses <code>part2/P1_eval_bpb.yaml</code> (the first 200 validation documents, 570,218 bytes, non-overlapping 1,024-token windows). The benchmarks are <code>part3/B2_laptop.yaml</code> with Qwen3-0.6B-Base added: ARC-Easy, ARC-Challenge and HellaSwag (300 questions each), MMLU (up to 300 per subject, 10,908 questions), all 0-shot log-likelihood, and GSM8K (100 questions, 5-shot, generated, exact match on the last number). The standard error of an accuracy p on n questions is √(p(1−p)/n). To explain the gap to the SmolLM2 model card, I also ran MMLU in its "cloze" form (<code>mmlu_continuation</code>, 50 questions per subject).</p>
+<p><b>Task 2 (scoring rule).</b> <code>nanolm.benchmarks crosscheck</code> on SmolLM2-360M with <code>--limit 300</code>, and the matching <code>lm_eval --tasks arc_easy --limit 300 --log_samples</code>. The normalization study re-scores lm_eval's logged log-likelihoods, which isolates the normalization.</p>
+<p><b>Task 3 (SFT).</b> LoRA rank r ∈ {4, 16, 64} with α = 2r, seeds 1337 and 42, on SmolLM2-135M. SFT of the 360M model took 37 s per step on this CPU (2.6 h per run), so I used the tutorial's small-laptop option. Otherwise the run is <code>part2/P2_sft_alpaca.yaml</code>: 2,000 Alpaca examples, 100 held out, 250 steps × 16 examples, learning rate 2·10<sup>−4</sup>. The data selection is fixed; the seed changes the LoRA initialization and the example order. The alignment tax is the task 1 benchmark suite run on all six adapters.</p>
+<p><b>Task 4 (DPO).</b> <code>part2/P3_dpo.yaml</code> with β ∈ {0.05, 0.1, 0.5}, seeds 1337 and 42: Qwen2.5-0.5B-Instruct with LoRA r = 16, 800 UltraFeedback pairs whose scores differ by ≥ 2 points, 100 steps × 8 pairs, evaluated on 100 held-out pairs. Micro-batches of 2 ran out of RAM, so each step uses 8 micro-batches of 1 pair, which gives the same loss.</p>
+<p><b>Task 5 (architecture).</b> Qwen3.5-2B against Qwen3-1.7B, a model of similar size with only full attention, plus the 0.8B/0.6B pair. Each model is built from its <code>config.json</code> on PyTorch's <code>meta</code> device (no weights). The KV cache is 2 (K and V) × full-attention layers × KV heads × head dim × context × 2 bytes (bf16). The Gated DeltaNet state is 16 heads × 128 × 128 per layer in fp32, plus its convolution buffer.</p>
+
+<h2>3. Results</h2>
+<h3>3.1 Evaluating small models</h3>
+<div class="tbl keep"><table>
+  <tr><th>Model</th><th class="n">Params</th><th class="n">FineWeb bpb</th><th class="n">ARC-Easy</th><th class="n">ARC-Challenge</th><th class="n">HellaSwag</th><th class="n">MMLU</th><th class="n">MMLU (cloze)</th><th class="n">GSM8K</th></tr>
+  <tr class="sub"><td>Chance</td><td class="n"></td><td class="n"></td><td class="n">25</td><td class="n">25</td><td class="n">25</td><td class="n">25</td><td class="n">25</td><td class="n">≈ 0</td></tr>
+  <tr><td>SmolLM2-135M</td><td class="n">135M</td><td class="n">1.010</td><td class="n">55.3 ± 2.9</td><td class="n">27.7 ± 2.6</td><td class="n">43.7 ± 2.9</td><td class="n">24.3 ± 0.4</td><td class="n">30.3 ± 0.9</td><td class="n">2.0 ± 1.4</td></tr>
+  <tr><td>SmolLM2-360M</td><td class="n">362M</td><td class="n"><b>0.928</b></td><td class="n"><b>66.3 ± 2.7</b></td><td class="n">36.3 ± 2.8</td><td class="n"><b>55.3 ± 2.9</b></td><td class="n">26.2 ± 0.4</td><td class="n">33.6 ± 0.9</td><td class="n">5.0 ± 2.2</td></tr>
+  <tr><td>Qwen2.5-0.5B</td><td class="n">494M</td><td class="n">0.951</td><td class="n">57.0 ± 2.9</td><td class="n">32.7 ± 2.7</td><td class="n">49.7 ± 2.9</td><td class="n">49.5 ± 0.5</td><td class="n">31.5 ± 0.9</td><td class="n">34.0 ± 4.7</td></tr>
+  <tr><td>Qwen3-0.6B-Base</td><td class="n">596M</td><td class="n">0.953</td><td class="n">54.3 ± 2.9</td><td class="n"><b>37.0 ± 2.8</b></td><td class="n">53.0 ± 2.9</td><td class="n"><b>52.6 ± 0.5</b></td><td class="n">—</td><td class="n"><b>52.0 ± 5.0</b></td></tr>
+</table>
+<p class="note"><b>Table 1.</b> Accuracy in % ± 1 SE. ARC and HellaSwag report <code>acc_norm</code>, MMLU <code>acc</code> (one-letter answers), GSM8K the flexible-extract exact match. n = 300 for ARC and HellaSwag, 10,908 for MMLU, 2,850 for MMLU cloze (not run for Qwen3), 100 for GSM8K. The bpb values reproduce the tutorial's §3.5 table to 0.001.</p></div>
+
+<figure style="max-width: 90%; margin-left: auto; margin-right: auto;"><img src="../figures/fig1_small_models.png" alt="Benchmarks and bpb"><figcaption><b>Figure 1.</b> Benchmark accuracy with ±1 SE error bars and chance levels (dashed), and FineWeb bpb. The 300-question tasks have SEs near 3 points, so most model-to-model gaps on them are only 1–3 SE.</figcaption></figure>
+
+<p><b>Comparison with published numbers.</b> Where the setting is the same, my scores agree within about 1 SE. The SmolLM2 cards (lighteval, 0-shot) give HellaSwag 42.1 and 54.5 and ARC (average of Easy and Challenge) 43.9 and 53.0 for the 135M and 360M models; mine are 43.7 / 55.3 and 41.5 / 51.3. Their "MMLU (cloze)" of 31.5 and 35.8 (and 33.7 for Qwen2.5-0.5B) is a different measurement from lm_eval's default letter form: my letter scores are 24.3 and 26.2 (49.5), and my cloze scores 30.3 and 33.6 (31.5). Qwen's base-model numbers come from the technical reports (the cards give none) and use few-shot prompts. Qwen2.5-0.5B: MMLU 47.5 (5-shot), ARC-C 35.6 (25-shot), HellaSwag 52.1 (10-shot) against my 0-shot 49.5, 32.7 and 49.7, all within 1–2 SE. Its GSM8K is 41.6 with Qwen's 4-shot prompt, against my 34.0; the SmolLM2 card's own 5-shot run of Qwen2.5-0.5B gives 33.4, matching mine. Qwen3-0.6B-Base: MMLU 52.81 (5-shot) against my 52.6, and GSM8K 59.59 with a 4-shot <i>chain-of-thought</i> prompt against my 52.0. All four are base models, so no chat template or thinking mode is involved; those would matter for the Instruct and Qwen3 chat models, whose cards report generated, chat-formatted scores.</p>
+
+<h3>3.2 Checking the scoring rule</h3>
+<p>On the first 300 ARC-Easy questions with SmolLM2-360M, our scorer and lm_eval agree exactly: <b>acc 0.6833 and acc_norm 0.6633 in both</b>, to four decimals. Re-scoring lm_eval's logged log-likelihoods reproduces both numbers, and dividing by the character count <i>including</i> the leading space gives 0.6867, the tutorial's "first version" bug. Changing the normalization from characters to <b>tokens flips 76 of 300 predictions (25%)</b>: 23 go from wrong to right, 35 from right to wrong and 18 from one wrong answer to another. Accuracy drops from 0.663 to <b>0.623</b>. In all 76 flips, the token rule picks the choice that is split into more, shorter tokens (4.8 tokens and 4.5 characters per token on average, against 3.7 tokens and 7.0 characters per token for the choice the character rule picks).</p>
+
+<h3>3.3 Instruction tuning (SFT)</h3>
+<div class="tbl keep"><table>
+  <tr><th>LoRA rank</th><th class="n">Trainable params</th><th class="n">Held-out answer loss (nats/token)</th><th class="n">Perplexity</th><th class="n">Δ vs. r = 16 (paired p)</th><th class="n">Train min</th></tr>
+  <tr class="sub"><td>Before SFT</td><td class="n">—</td><td class="n">1.797</td><td class="n">6.03</td><td class="n">—</td><td class="n">—</td></tr>
+  <tr><td>r = 4</td><td class="n">1.22M (0.9%)</td><td class="n">1.6109 ± 0.0000</td><td class="n">5.01</td><td class="n">+0.016 (0.03)</td><td class="n">53</td></tr>
+  <tr><td>r = 16</td><td class="n">4.88M (3.5%)</td><td class="n">1.5947 ± 0.0012</td><td class="n">4.93</td><td class="n">—</td><td class="n">47</td></tr>
+  <tr><td>r = 64</td><td class="n">19.54M (12.7%)</td><td class="n"><b>1.5832 ± 0.0003</b></td><td class="n">4.87</td><td class="n">−0.012 (0.06)</td><td class="n">54</td></tr>
+</table>
+<p class="note"><b>Table 2.</b> SmolLM2-135M, mean ± sd over seeds 1337 and 42 (the two r = 4 seeds give 1.61094 and 1.61090). The seed noise floor is about 0.001 nats, so each step in rank is 10–15× the noise.</p></div>
+
+<figure style="max-width: 90%; margin-left: auto; margin-right: auto;"><img src="../figures/fig2_sft.png" alt="SFT curves and alignment tax"><figcaption><b>Figure 2.</b> Left: held-out answer loss during SFT (mean of 2 seeds, band = seed range). All ranks have converged by step 200. Right: change in benchmark accuracy after SFT; error bars are ±√2·SE of the base score, a conservative unpaired SE of the difference.</figcaption></figure>
+
+<p><b>Alignment tax.</b> SFT moved no benchmark by more than about 1 SE in the harmful direction. ARC-Easy fell by 0.7–2.7 points (SE of the difference ≈ 4.1), ARC-Challenge and GSM8K moved by less than 1 point, and HellaSwag rose by 0.3–1.5. The one clear change is <b>MMLU, which rose from 24.3 to 26.1, 26.9 and 27.3</b> (+1.8, +2.7, +3.0 points, SE ≈ 0.6, the same direction on all six runs).</p>
+<p><b>Samples</b> (greedy, 128 new tokens, the same 5 prompts; full text in <code>results/</code>). Before SFT, 3 of 5 answers echo the "### Instruction / ### Response" template and 4 of 5 repeat lines until the token limit. After SFT, none echo the template on any of the 6 runs. The only repetition left is the haiku, which is "The leaves fall," four times on every run.</p>
+<div class="samples">
+  <p><b>Before:</b> "What is the capital of France…" → "Paris. It is located in the south of France. Paris is famous for its beautiful architecture, famous for its famous museums, famous for its famous restaurants, famous for…"</p>
+  <p><b>After, r = 4:</b> "The capital of France is Paris, located in the southern region of France. It is the largest city…" <b>After, r = 64:</b> "The capital of France is Paris. It is located in the center of the country… home to the Louvre Museum…"</p>
+  <p><b>Translate "good morning" into Spanish and Chinese.</b> Before: repeats the instruction. After: "Hoy, es buena hora." (r = 4) and "Hoy, es buena tarde." (r = 64): fluent, confident, wrong, and with no Chinese at all.</p>
+</div>
+
+<h3>3.4 Preference tuning (DPO)</h3>
+<div class="tbl keep"><table>
+  <tr><th>β</th><th class="n">Reward accuracy</th><th class="n">Reward margin β·Δ</th><th class="n">Log-ratio Δ = margin / β</th><th class="n">Policy alone prefers y<sub>w</sub></th><th class="n">Train min</th></tr>
+  <tr class="sub"><td>Before DPO</td><td class="n">0.50 (all ties)</td><td class="n">0</td><td class="n">0</td><td class="n">0.61</td><td class="n">—</td></tr>
+  <tr><td>0.05</td><td class="n">0.660 ± 0.000</td><td class="n">0.50 ± 0.03</td><td class="n"><b>10.0 ± 0.7</b></td><td class="n">0.665 ± 0.007</td><td class="n">75</td></tr>
+  <tr><td>0.1</td><td class="n">0.690 ± 0.014</td><td class="n">0.69 ± 0.08</td><td class="n">6.9 ± 0.8</td><td class="n">0.645 ± 0.021</td><td class="n">79</td></tr>
+  <tr><td>0.5</td><td class="n">0.695 ± 0.035</td><td class="n"><b>1.44 ± 0.24</b></td><td class="n">2.9 ± 0.5</td><td class="n">0.605 ± 0.007</td><td class="n">78</td></tr>
+</table>
+<p class="note"><b>Table 3.</b> Qwen2.5-0.5B-Instruct, 100 held-out pairs, mean ± sd over seeds 1337 and 42. SE of an accuracy near 0.68 on 100 pairs ≈ 0.047. Paired against β = 0.1: reward accuracy p = 0.20 (β = 0.05) and 0.80 (β = 0.5); log-ratio p = 0.011 and 0.032.</p></div>
+
+
+
+<p><b>Samples</b> (same 5 prompts). The reference model opens one answer with "Certainly!", uses markdown bold twice, and gives the pinyin of 早上好 as "Wǎng bù duì" (correct: zǎo shang hǎo). With <b>β = 0.05 and 0.1, all four runs drop "Certainly!" and the bold</b>, and three of four keep the wrong pinyin (the fourth drops the pinyin). With <b>β = 0.5, both runs keep "Certainly!" and the bold</b>, and both replace the pinyin with a different wrong one, "Mǎnggǔ hǎo". Four of six runs give the reference model's haiku word for word; the other two (both β ≤ 0.1) change one line. One β = 0.5 run adds an invented "Eiffel Tower Festival" to the Paris answer.</p>
+
+<figure style="max-width: 84%; margin-left: auto; margin-right: auto;"><img src="../figures/fig3_dpo.png" alt="DPO beta sweep"><figcaption><b>Figure 3.</b> Left: held-out reward accuracy for each β (dots = seeds; the grey band is ±2 SE around chance). Middle: the reward margin grows with β while the underlying log-ratio shrinks. Right: reward accuracy at steps 0, 50 and 100 (seed 1337); it is flat after step 50.</figcaption></figure>
+
+<h3>3.5 Reading an architecture</h3>
+<div class="tbl keep"><table>
+  <tr style="font-size:8.6pt"><th>Model</th><th>Layers (lin./full), KV</th><th class="n">Embedding</th><th class="n">Full attention</th><th class="n">Gated DeltaNet</th><th class="n">MLP</th><th class="n">Total</th><th class="n">KV / token</th><th class="n">Cache @ 32k</th><th class="n">Cache @ 262k</th></tr>
+  <tr><td>Qwen3.5-2B</td><td>18/6, 2×256</td><td class="n">509M (27%)</td><td class="n">88M (5%)</td><td class="n">379M (20%)</td><td class="n">906M (48%)</td><td class="n">1,882M</td><td class="n">12 KiB</td><td class="n"><b>0.42 GB</b></td><td class="n"><b>3.24 GB</b></td></tr>
+  <tr><td>Qwen3-1.7B</td><td>0/28, 8×128</td><td class="n">311M (18%)</td><td class="n">352M (20%)</td><td class="n">—</td><td class="n">1,057M (61%)</td><td class="n">1,721M</td><td class="n">112 KiB</td><td class="n">3.76 GB</td><td class="n">30.1 GB</td></tr>
+  <tr class="sub"><td colspan="2">Qwen3.5-2B if all 24 layers were full</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">48 KiB</td><td class="n">1.61 GB</td><td class="n">12.9 GB</td></tr>
+  
+  
+</table>
+<p class="note"><b>Table 4.</b> Language-model parameters only (the MTP layer and the vision encoder of Qwen3.5 are not counted). Cache = bf16 KV cache of one sequence plus, for Qwen3.5, the fixed 20 MB Gated DeltaNet state. Qwen3-1.7B's native context is 40k, so its 262k figure is hypothetical. The 0.8B/0.6B pair gives the same cache sizes (same attention shapes); there the embedding is 34% of Qwen3.5-0.8B.</p></div>
+
+<figure style="max-width: 86%; margin-left: auto; margin-right: auto;"><img src="../figures/fig4_architecture.png" alt="Architecture"><figcaption><b>Figure 4.</b> Left: parameters per component. Right: cache per sequence against context length (log–log). The hybrid's curve is 9.3× below the full-attention model at every long context; the dashed line isolates the effect of the layer mix alone (4×).</figcaption></figure>
+
+<h2>4. Analysis</h2>
+<p><b>Evaluation.</b> bpb and benchmarks rank the models differently. SmolLM2-360M has the best FineWeb bpb (0.928, trained largely on FineWeb-Edu) and the best ARC-Easy and HellaSwag, yet the two Qwen models are 23–28 points ahead on MMLU and 29–50 points ahead on GSM8K. Most of the MMLU gap is a format effect. In letter form the SmolLM2 models sit near chance (24.3 and 26.2), while the same models score 30.3 and 33.6 when the answer text itself is scored. In cloze form the ranking even reverses: Qwen2.5-0.5B scores 31.5, <i>below</i> SmolLM2-360M, exactly the order the SmolLM2 card reports (35.8 against 33.7). The SmolLM2 models know something but cannot map it to "A/B/C/D"; the Qwen models, trained on much more instruction-style and exam data, can. My scores match the published ones within 1 SE wherever the settings match, except SmolLM2-360M's cloze MMLU (33.6 against 35.8, about 2.5 SE; lighteval's cloze prompt and the full question set differ from mine). Where the settings differ, my scores move the way the setting predicts: fewer shots and no chain of thought give lower GSM8K scores.</p>
+<p><b>Bug or genuine result?</b> Three results looked suspicious. (1) MMLU rose after SFT. I believe it is genuine: it moved the same way on all six adapters, by up to 5 SE, and the same adapters left the other tasks unchanged. Alpaca contains many "pick the right option" and "answer with one word" examples, so SFT plausibly teaches the letter-answer <i>format</i>, which is exactly what the base model lacked. It is not new knowledge: 27.3% is still near chance. (2) The first Qwen benchmark runs died. lm_eval ran out of the 15 GB of RAM at batch 8 with a 151k vocabulary, and <code>nanolm.benchmarks</code> printed "FAIL" but exited 0. I reran with batch 2 and added a check that every job finished. (3) Qwen's <code>generation_config.json</code> silently raises lm_eval's GSM8K limit from 256 to 2,048 new tokens. Pinned back to 256, Qwen2.5-0.5B scored the same 34%: the "Question:" stop string ends almost every answer.</p>
+
+
+<h2>5. Answers to the questions</h2>
+<p class="q"><b class="lead">Q1. Which benchmarks are below or near chance for small models, and what does that imply about using them to compare small models?</b> In my runs, <b>MMLU in letter form is at or near chance for both SmolLM2 models</b> (24.3 ± 0.4, which is 1.7 SE <i>below</i> chance, and 26.2 ± 0.4, only 1.2 points above it). <b>ARC-Challenge is near chance for SmolLM2-135M</b> (27.7 ± 2.6, within 1 SE; its unnormalized acc is 22.7, below chance). <b>GSM8K is at the floor</b> for both SmolLM2 models (2 ± 1.4 and 5 ± 2.2), where the chance level is about 0 and one more correct answer moves the score by a full point. The other tasks are well above chance: ARC-Easy (54–66) and HellaSwag (44–55). Three things follow. First, a score near chance says almost nothing about ability: SmolLM2-135M's 24.3 on MMLU looks like "no knowledge", but the same model scores 30.3 ± 0.9 when the answer text is scored instead of a letter, 6 points above chance. A near-chance score can mean the model cannot use the <i>format</i>, not that it lacks the knowledge. Second, differences between models near chance are mostly noise and format: SmolLM2-360M's 1.9-point MMLU lead over the 135M model is real at n = 10,908 (≈ 3 SE), but it is tiny next to the 7-point gap that the format alone creates. Format can even reverse a ranking: Qwen2.5-0.5B leads SmolLM2-360M by 23 points in letter form and trails it by 2 points in cloze form. Comparing small models on such a benchmark therefore ranks them by format compliance. Third, the error bars matter: with 300 questions the SE is about 3 points, so Qwen2.5-0.5B's 57.0 on ARC-Easy and Qwen3-0.6B's 54.3 are not distinguishable. Small models should be compared on benchmarks where they are clearly above chance (ARC-Easy, HellaSwag, and bpb), with MMLU in cloze form, and with at least ~1,000 questions so that the SE is about 1.5 points.</p>
+
+<p class="q"><b class="lead">Q2. What did SFT and DPO change, and what didn't they change? Give evidence, not impressions.</b> <b>SFT changed the format and the answer-token distribution.</b> The held-out answer loss fell from 1.797 to 1.58–1.61 nats per token (perplexity 6.03 → 4.87–5.01, Table 2), far beyond the 0.001 seed noise. Before SFT, 3 of 5 sample answers echo the "### Instruction / ### Response" template and 4 of 5 repeat lines until the 128-token limit; after SFT, 0 of 5 echo the template in all six runs. It also changed MMLU letter-format accuracy, by +1.8 to +3.0 points (≈ 3–5 SE). <b>SFT did not change what the model knows or its other benchmark scores.</b> ARC-Easy, ARC-Challenge, HellaSwag and GSM8K stayed within about 1 SE of the base model (Figure 2): there is no measurable alignment tax at this size and dose, but there is no gain either. The answers are fluent and wrong in the same way as before: "Paris, located in the southern region of France", and "Hoy, es buena hora" for "good morning". The haiku is "The leaves fall," four times in every run. Rank changed the loss by only 0.028 nats from r = 4 to r = 64, and did not change any of these qualitative failures. <b>DPO changed the policy's probabilities relative to the reference model.</b> Held-out reward accuracy went from 0.50 to 0.66–0.70 (3.4–4.1 SE above chance), and the log-ratio margin reached 3–10 nats. At β ≤ 0.1 it also changed the style in all four runs: no more "Certainly!" opener and no more markdown bold. <b>DPO did not make the model a better judge or more correct.</b> The fraction of pairs where the policy alone prefers the chosen answer moved only from 0.61 to 0.605–0.665, within 1 SE (0.049) of where it started. The wrong pinyin survived in 3 of 4 small-β runs and was replaced by a different wrong pinyin at β = 0.5, and the correct "zǎo shang hǎo" never appeared. The haiku was unchanged word for word in four of six runs. One β = 0.5 sample even added an invented "Eiffel Tower Festival". SFT teaches the shape of an answer, DPO shifts style toward what the preference data rewarded, and neither adds facts the base model lacks.</p>
+
+<p class="q"><b class="lead">Q3. Why do hybrid-attention models (§3.3) exist? Answer quantitatively.</b> <b>Because the KV cache of full attention grows linearly with context, and at long context it, not the weights, dominates memory.</b> A full-attention layer must store K and V for every past token. A Gated DeltaNet layer compresses the past into a fixed-size state. Qwen3-1.7B, a full-attention model of similar size, stores 2 × 28 layers × 8 KV heads × 128 dims × 2 bytes = <b>112 KiB per token</b>. At 32k tokens that is 3.76 GB, and at 262k it would be 30.1 GB, which is 9× the model's own 3.4 GB of bf16 weights for one sequence. Qwen3.5-2B keeps a KV cache in only 6 of its 24 layers, with 2 KV heads of dimension 256: 12 KiB per token, so <b>0.42 GB at 32k and 3.24 GB at 262k</b>. Its 18 Gated DeltaNet layers add a constant 20 MB (16 × 128 × 128 floats per layer) regardless of length. That is <b>9.3× less cache memory than Qwen3-1.7B</b> at any long context. Of that factor, 4× comes from the layer mix alone (all 24 layers full would need 12.9 GB at 262k), and 2.3× from storing fewer KV values per layer (2 heads × 256 = 512 instead of 8 × 128 = 1,024) over 24 instead of 28 layers. In practice this decides what fits: one 262k-token sequence for Qwen3.5-2B needs about 3.8 GB of weights plus 3.2 GB of cache, which fits on a 16 GB laptop GPU, while Qwen3-1.7B would need more than 30 GB. Compute follows the same pattern. Each full-attention layer does work proportional to the context length for every new token, while a DeltaNet layer does a fixed 128 × 128 state update per head. Replacing 3 of every 4 layers therefore cuts the context-dependent part of decoding by 4×. The cost in parameters is small: the DeltaNet layers hold 379M parameters (20%) against 88M for full attention, and the model keeps 6 full-attention layers for exact retrieval over the whole context. Long contexts (agents, long documents, reasoning traces) are where models are now used, and a hybrid is how a 2B model affords a 262k window.</p>
+
+<h2>6. Conclusion and limitations</h2>
+<p>Benchmark numbers for small models are mostly measurements of the setting. Format (letter vs. cloze) moved SmolLM2's MMLU by 6–7 points and Qwen2.5's by 18, enough to reverse their ranking. Normalization moved 25% of ARC-Easy answers. My scores agree with published ones only where the shots, prompt and scoring agree. SFT and DPO changed format and style measurably, with no alignment tax beyond 1 SE, but did not fix a single factual error. The hybrid architecture cuts the cache 9.3× at long context. <b>Limitations:</b> everything ran on a CPU, so SFT used the 135M model instead of 360M, and the benchmark subsets (300 questions per task, 100 for GSM8K) leave SEs of 3–5 points. Two seeds per setting give paired tests with only one degree of freedom. The alignment-tax SEs are conservative, because per-question predictions were not logged, so I could not run a paired (McNemar) test. The DPO β values are not resolved on reward accuracy with 100 evaluation pairs. Sample judgments rest on 5 prompts.</p>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+name,seed,method,model,params,trainable_params,device,dtype,before_val_reward_acc,before_val_reward_margin,before_val_policy_prefers_chosen,after_val_reward_acc,after_val_reward_margin,after_val_policy_prefers_chosen,steps,train_time_sec,peak_mem_mb,n_train_examples,n_val_examples,beta,logratio_margin,run
+b0.05,1337,dpo,Qwen/Qwen2.5-0.5B-Instruct,502830976,8798208,"cpu (precision=fp32, compile=no)",float32,0.5,0.0,0.61,0.66,0.4772346913255751,0.66,100,4359.7,0.0,800,100,0.05,9.544693826511502,b0.05_s1337
+b0.05,42,dpo,Qwen/Qwen2.5-0.5B-Instruct,502830976,8798208,"cpu (precision=fp32, compile=no)",float32,0.5,0.0,0.61,0.66,0.5256458920915611,0.67,100,4625.7,0.0,800,100,0.05,10.512917841831221,b0.05_s42
+b0.1,1337,dpo,Qwen/Qwen2.5-0.5B-Instruct,502830976,8798208,"cpu (precision=fp32, compile=no)",float32,0.5,0.0,0.61,0.68,0.6378454700857401,0.63,100,4871.5,0.0,800,100,0.1,6.378454700857401,b0.1_s1337
+b0.1,42,dpo,Qwen/Qwen2.5-0.5B-Instruct,502830976,8798208,"cpu (precision=fp32, compile=no)",float32,0.5,0.0,0.61,0.7,0.745556247010827,0.66,100,4568.4,0.0,800,100,0.1,7.45556247010827,b0.1_s42
+b0.5,1337,dpo,Qwen/Qwen2.5-0.5B-Instruct,502830976,8798208,"cpu (precision=fp32, compile=no)",float32,0.5,0.0,0.61,0.67,1.2678659057617188,0.6,100,4887.7,0.0,800,100,0.5,2.5357318115234375,b0.5_s1337
+b0.5,42,dpo,Qwen/Qwen2.5-0.5B-Instruct,502830976,8798208,"cpu (precision=fp32, compile=no)",float32,0.5,0.0,0.61,0.72,1.6041665601730346,0.61,100,4474.8,0.0,800,100,0.5,3.208333120346069,b0.5_s42

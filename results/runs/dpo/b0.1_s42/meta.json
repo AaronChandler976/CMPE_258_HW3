@@ -1,0 +1,15 @@
+{
+ "name": "dpo_beta",
+ "seed": 42,
+ "date": "2026-12-03T02:55:55",
+ "git": {
+  "commit": "8418fc1bae85657190f11749483bf2e729b9702c",
+  "branch": "main",
+  "dirty": false
+ },
+ "host": "vm",
+ "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+ "torch": "2.15.0+cu132",
+ "device": "cpu (precision=fp32, compile=no)",
+ "command": "<nanolm-llm-dir>/nanolm/finetune.py -c configs/hw3/dpo_beta.yaml train.dpo_beta=0.1 seed=42 train.eval_every=0 run_dir=outputs/hw3/dpo/b0.1_s42"
+}

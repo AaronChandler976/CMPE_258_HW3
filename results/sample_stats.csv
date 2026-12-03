@@ -1,0 +1,25 @@
+run,when,n_prompts,mean_words,echoes_template,repeated_lines,starts_certainly,markdown_bold,pinyin_given
+sft/r16_s1337,before,5,79.6,3,4,0,0,
+sft/r16_s1337,after,5,45.6,0,1,0,0,
+sft/r16_s42,before,5,79.6,3,4,0,0,
+sft/r16_s42,after,5,52.4,0,1,0,0,
+sft/r4_s1337,before,5,79.6,3,4,0,0,
+sft/r4_s1337,after,5,39.6,0,1,0,0,
+sft/r4_s42,before,5,79.6,3,4,0,0,
+sft/r4_s42,after,5,39.0,0,1,0,0,
+sft/r64_s1337,before,5,79.6,3,4,0,0,
+sft/r64_s1337,after,5,47.4,0,1,0,0,
+sft/r64_s42,before,5,79.6,3,4,0,0,
+sft/r64_s42,after,5,71.2,0,1,0,0,
+dpo/b0.05_s1337,before,5,65.6,0,0,1,2,Wǎng bù duì!
+dpo/b0.05_s1337,after,5,72.6,0,0,0,0,
+dpo/b0.05_s42,before,5,65.6,0,0,1,2,Wǎng bù duì!
+dpo/b0.05_s42,after,5,70.2,0,0,0,0,Wǎng bù duì
+dpo/b0.1_s1337,before,5,65.6,0,0,1,2,Wǎng bù duì!
+dpo/b0.1_s1337,after,5,73.0,0,0,0,0,Wǎng bù duì
+dpo/b0.1_s42,before,5,65.6,0,0,1,2,Wǎng bù duì!
+dpo/b0.1_s42,after,5,75.0,0,0,0,0,Wǎng bù duì
+dpo/b0.5_s1337,before,5,65.6,0,0,1,2,Wǎng bù duì!
+dpo/b0.5_s1337,after,5,67.2,0,0,1,2,Mǎnggǔ hǎo
+dpo/b0.5_s42,before,5,65.6,0,0,1,2,Wǎng bù duì!
+dpo/b0.5_s42,after,5,67.4,0,0,1,2,Mǎnggǔ hǎo

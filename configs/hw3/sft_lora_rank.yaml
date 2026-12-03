@@ -1,0 +1,8 @@
+# HW3 task 3: SFT study over LoRA rank r in {4, 16, 64}, 2 seeds each (override model.lora_r and seed).
+# Same as part2/P2_sft_alpaca.yaml except: SmolLM2-135M (the 8 GB-laptop option; 360M takes 2.6 h/run on
+# our 4-core CPU), no gradient checkpointing (memory is not the limit on CPU), eval every 50 steps.
+# lora_alpha is kept at 2r so the LoRA scale alpha/r = 2 is the same for every rank.
+name: sft_rank
+model: {name: "HuggingFaceTB/SmolLM2-135M", lora: true, lora_r: 16, lora_alpha: 32, grad_checkpointing: false}
+data: {format: alpaca, dataset: "yahma/alpaca-cleaned", n_train: 2000, n_val: 100, max_len: 384}
+train: {method: sft, steps: 250, batch_size: 4, grad_accum: 4, lr: 2e-4, warmup_steps: 20, eval_every: 50}

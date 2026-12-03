@@ -1,0 +1,15 @@
+{
+ "name": "sft_rank",
+ "seed": 42,
+ "date": "2026-12-02T04:49:31",
+ "git": {
+  "commit": "8418fc1bae85657190f11749483bf2e729b9702c",
+  "branch": "main",
+  "dirty": false
+ },
+ "host": "vm",
+ "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+ "torch": "2.15.0+cu132",
+ "device": "cpu (precision=fp32, compile=no)",
+ "command": "<nanolm-llm-dir>/nanolm/finetune.py -c configs/hw3/sft_lora_rank.yaml model.lora_r=4 model.lora_alpha=8 seed=42 run_dir=outputs/hw3/sft/r4_s42"
+}

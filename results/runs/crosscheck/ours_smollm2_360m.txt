@@ -1,0 +1,1 @@
+[crosscheck] HuggingFaceTB/SmolLM2-360M (fp32) ARC-Easy test (n=300): acc 0.6833  acc_norm 0.6633  (159s, our 60-line scorer)

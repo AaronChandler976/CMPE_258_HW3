@@ -1,0 +1,23 @@
+name: hw3_base
+out_dir: outputs/hw3/benchmarks
+batch_size: 8
+device: auto
+models:
+- name: SmolLM2-360M
+  hf: HuggingFaceTB/SmolLM2-360M
+  dtype: float32
+task_groups:
+  knowledge:
+    tasks:
+    - arc_easy
+    - arc_challenge
+    - hellaswag
+    - mmlu
+    num_fewshot: 0
+    limit: 300
+  math:
+    tasks:
+    - gsm8k
+    num_fewshot: 5
+    limit: 100
+    gen_kwargs: max_new_tokens=256

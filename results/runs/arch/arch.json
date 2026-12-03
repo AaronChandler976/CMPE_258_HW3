@@ -1,0 +1,120 @@
+{
+ "Qwen/Qwen3.5-2B": {
+  "params_by_component": {
+   "embedding": 508559360,
+   "linear attention (Gated DeltaNet)": 379112256,
+   "MLP": 905969664,
+   "norms": 100352,
+   "full attention": 88083456
+  },
+  "total_params": 1881825088,
+  "layers": 24,
+  "full_attention_layers": 6,
+  "linear_attention_layers": 18,
+  "kv_heads": 2,
+  "head_dim": 256,
+  "q_heads": 8,
+  "hidden": 2048,
+  "vocab": 248320,
+  "max_position_embeddings": 262144,
+  "kv_bytes_per_token": 12288,
+  "kv_bytes_per_token_if_all_full": 49152,
+  "linear_state_bytes": 20201472,
+  "cache_GB": {
+   "32768": 0.422854656,
+   "262144": 3.241426944
+  },
+  "cache_GB_if_all_full": {
+   "32768": 1.610612736,
+   "262144": 12.884901888
+  }
+ },
+ "Qwen/Qwen3-1.7B": {
+  "params_by_component": {
+   "embedding": 311164928,
+   "full attention": 352328704,
+   "MLP": 1056964608,
+   "norms": 116736
+  },
+  "total_params": 1720574976,
+  "layers": 28,
+  "full_attention_layers": 28,
+  "linear_attention_layers": 0,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "q_heads": 16,
+  "hidden": 2048,
+  "vocab": 151936,
+  "max_position_embeddings": 40960,
+  "kv_bytes_per_token": 114688,
+  "kv_bytes_per_token_if_all_full": 114688,
+  "linear_state_bytes": 0,
+  "cache_GB": {
+   "32768": 3.758096384,
+   "262144": 30.064771072
+  },
+  "cache_GB_if_all_full": {
+   "32768": 3.758096384,
+   "262144": 30.064771072
+  }
+ },
+ "Qwen/Qwen3.5-0.8B": {
+  "params_by_component": {
+   "embedding": 254279680,
+   "linear attention (Gated DeltaNet)": 189778752,
+   "MLP": 264241152,
+   "norms": 50176,
+   "full attention": 44043264
+  },
+  "total_params": 752393024,
+  "layers": 24,
+  "full_attention_layers": 6,
+  "linear_attention_layers": 18,
+  "kv_heads": 2,
+  "head_dim": 256,
+  "q_heads": 8,
+  "hidden": 1024,
+  "vocab": 248320,
+  "max_position_embeddings": 262144,
+  "kv_bytes_per_token": 12288,
+  "kv_bytes_per_token_if_all_full": 49152,
+  "linear_state_bytes": 20201472,
+  "cache_GB": {
+   "32768": 0.422854656,
+   "262144": 3.241426944
+  },
+  "cache_GB_if_all_full": {
+   "32768": 1.610612736,
+   "262144": 12.884901888
+  }
+ },
+ "Qwen/Qwen3-0.6B": {
+  "params_by_component": {
+   "embedding": 155582464,
+   "full attention": 176167936,
+   "MLP": 264241152,
+   "norms": 58368
+  },
+  "total_params": 596049920,
+  "layers": 28,
+  "full_attention_layers": 28,
+  "linear_attention_layers": 0,
+  "kv_heads": 8,
+  "head_dim": 128,
+  "q_heads": 16,
+  "hidden": 1024,
+  "vocab": 151936,
+  "max_position_embeddings": 40960,
+  "kv_bytes_per_token": 114688,
+  "kv_bytes_per_token_if_all_full": 114688,
+  "linear_state_bytes": 0,
+  "cache_GB": {
+   "32768": 3.758096384,
+   "262144": 30.064771072
+  },
+  "cache_GB_if_all_full": {
+   "32768": 3.758096384,
+   "262144": 30.064771072
+  }
+ }
+}

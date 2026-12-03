@@ -1,0 +1,15 @@
+{
+ "name": "bpb",
+ "seed": 1337,
+ "date": "2026-12-01T22:29:01",
+ "git": {
+  "commit": "8418fc1bae85657190f11749483bf2e729b9702c",
+  "branch": "main",
+  "dirty": false
+ },
+ "host": "vm",
+ "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+ "torch": "2.15.0+cu132",
+ "device": "cpu (precision=fp32, compile=no)",
+ "command": "<nanolm-llm-dir>/nanolm/finetune.py -c configs/part2/P1_eval_bpb.yaml model.name=HuggingFaceTB/SmolLM2-360M name=bpb run_dir=outputs/hw3/bpb/SmolLM2-360M"
+}

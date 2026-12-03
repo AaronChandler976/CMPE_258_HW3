@@ -1,0 +1,17 @@
+# Chunk of B2_hw3.yaml (one model, one task group) with batch_size 2: batch 8 ran out of RAM (15 GB) on Qwen's 151k vocabulary.
+name: hw3_base
+out_dir: outputs/hw3/benchmarks
+batch_size: 2
+device: auto
+models:
+- name: Qwen2.5-0.5B
+  hf: Qwen/Qwen2.5-0.5B
+  dtype: float32
+task_groups:
+  knowledge:
+    tasks:
+    - arc_easy
+    - arc_challenge
+    - hellaswag
+    num_fewshot: 0
+    limit: 300

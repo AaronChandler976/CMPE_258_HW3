@@ -1,0 +1,16 @@
+# Python 3.10+; versions used for this homework in parentheses
+torch            # 2.15.0 (CPU)
+transformers     # 5.25.0
+peft             # 0.22.0
+datasets         # 5.2.0
+lm_eval[hf]      # 0.4.13
+accelerate
+numpy
+pandas
+scipy
+tabulate
+matplotlib
+pyyaml
+sentencepiece
+huggingface_hub
+# render_pdf.js needs Node.js and playwright (Chromium)

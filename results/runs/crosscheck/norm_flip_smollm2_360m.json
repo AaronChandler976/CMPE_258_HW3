@@ -1,0 +1,2440 @@
+{
+ "n": 300,
+ "acc": 0.6833333333333333,
+ "acc_norm_char": 0.6633333333333333,
+ "acc_norm_char_with_space": 0.6866666666666666,
+ "acc_norm_token": 0.6233333333333333,
+ "flip_char_to_token": 76,
+ "flip_fixed": 23,
+ "flip_broken": 35,
+ "examples": [
+  {
+   "question": "Question: To express the distance between the Milky Way galaxy and other galaxies, the most appropriate unit of measurement is the\nAnswer:",
+   "choices": [
+    " meter.",
+    " kilometer.",
+    " light-year.",
+    " astronomical unit."
+   ],
+   "gold": 2,
+   "loglik": [
+    -7.519102096557617,
+    -7.336484909057617,
+    -7.648739814758301,
+    -7.816517353057861
+   ],
+   "n_tokens": [
+    2,
+    2,
+    4,
+    3
+   ],
+   "chars": [
+    6,
+    10,
+    11,
+    18
+   ],
+   "pred_char": 3,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Plants use sunlight to make\nAnswer:",
+   "choices": [
+    " soil.",
+    " minerals.",
+    " food.",
+    " water."
+   ],
+   "gold": 2,
+   "loglik": [
+    -16.3679256439209,
+    -13.561064720153809,
+    -8.692281723022461,
+    -11.835268020629883
+   ],
+   "n_tokens": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chars": [
+    5,
+    9,
+    5,
+    6
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Using a softball bat to hit a softball is an example of using which simple machine?\nAnswer:",
+   "choices": [
+    " pulley",
+    " lever",
+    " inclined plane",
+    " wheel and axle"
+   ],
+   "gold": 1,
+   "loglik": [
+    -5.794859886169434,
+    -3.510991334915161,
+    -5.720136642456055,
+    -7.478992938995361
+   ],
+   "n_tokens": [
+    2,
+    1,
+    2,
+    3
+   ],
+   "chars": [
+    6,
+    5,
+    14,
+    14
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which is a statement about climate?\nAnswer:",
+   "choices": [
+    " The average temperature yesterday was 15\u00b0C.",
+    " The temperature range today was 10\u00b0C to 20\u00b0C.",
+    " The high temperature tomorrow will be 14\u00b0C.",
+    " The average high temperature in May is 20\u00b0C."
+   ],
+   "gold": 3,
+   "loglik": [
+    -24.442676544189453,
+    -38.42341232299805,
+    -35.204227447509766,
+    -26.331777572631836
+   ],
+   "n_tokens": [
+    11,
+    17,
+    12,
+    13
+   ],
+   "chars": [
+    43,
+    45,
+    43,
+    44
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which factor is most likely to cause the number of rabbits living in an area to increase?\nAnswer:",
+   "choices": [
+    " less water",
+    " fewer predators",
+    " lack of shelter",
+    " limited food"
+   ],
+   "gold": 1,
+   "loglik": [
+    -14.629828453063965,
+    -11.436609268188477,
+    -15.90093994140625,
+    -12.746163368225098
+   ],
+   "n_tokens": [
+    2,
+    2,
+    3,
+    2
+   ],
+   "chars": [
+    10,
+    15,
+    15,
+    12
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: What causes sound?\nAnswer:",
+   "choices": [
+    " sunlight",
+    " vibrations",
+    " x-rays",
+    " pitch"
+   ],
+   "gold": 1,
+   "loglik": [
+    -13.90046501159668,
+    -9.828415870666504,
+    -15.656152725219727,
+    -12.570108413696289
+   ],
+   "n_tokens": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "chars": [
+    8,
+    10,
+    6,
+    5
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: When white, fluffy clouds appear in Massachusetts, the weather that day will MOST LIKELY be\nAnswer:",
+   "choices": [
+    " fair.",
+    " stormy.",
+    " foggy.",
+    " rainy."
+   ],
+   "gold": 0,
+   "loglik": [
+    -9.643108367919922,
+    -7.639538764953613,
+    -11.846877098083496,
+    -7.186795711517334
+   ],
+   "n_tokens": [
+    2,
+    2,
+    3,
+    2
+   ],
+   "chars": [
+    5,
+    7,
+    6,
+    6
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: During science class, a teacher explains that the samples the students are studying are made of two or more minerals. What are the students studying?\nAnswer:",
+   "choices": [
+    " gases",
+    " rocks",
+    " elements",
+    " molecules"
+   ],
+   "gold": 1,
+   "loglik": [
+    -17.10096549987793,
+    -6.802958011627197,
+    -8.378915786743164,
+    -12.35565185546875
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    5,
+    5,
+    8,
+    9
+   ],
+   "pred_char": 2,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: A student sees many plants around a pond. The student can determine which plants are nonvascular by\nAnswer:",
+   "choices": [
+    " observing if they lack true stems, roots, or leaves",
+    " examining the plants for spores",
+    " counting the number of leaves on each stalk",
+    " noticing if the plants are near rocks"
+   ],
+   "gold": 0,
+   "loglik": [
+    -25.764511108398438,
+    -22.29381561279297,
+    -19.284088134765625,
+    -29.091331481933594
+   ],
+   "n_tokens": [
+    11,
+    5,
+    8,
+    7
+   ],
+   "chars": [
+    51,
+    31,
+    43,
+    37
+   ],
+   "pred_char": 2,
+   "pred_token": 0,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: A group of fish was released into a local lake. This species of fish had never lived in the lake before. Scientists want to collect data on how the lake's ecosystem is affected by the new fish. Which method of data collection will give the most accurate results?\nAnswer:",
+   "choices": [
+    " Measuring oxygen levels in the lake for two months",
+    " Checking the lake water for nutrient levels on one day",
+    " Sampling fish populations in the lake over several years",
+    " Observing the surface of the lake for signs of the new fish after one week"
+   ],
+   "gold": 2,
+   "loglik": [
+    -24.69938087463379,
+    -36.96339797973633,
+    -22.009763717651367,
+    -33.522499084472656
+   ],
+   "n_tokens": [
+    9,
+    10,
+    9,
+    16
+   ],
+   "chars": [
+    50,
+    54,
+    56,
+    74
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: On a career day at school, an X-ray technician discusses her daily work with the class. Which equipment would she most likely say she uses on a regular basis to help ensure the safety of patients?\nAnswer:",
+   "choices": [
+    " earplugs",
+    " rubber gloves",
+    " goggles",
+    " lead aprons"
+   ],
+   "gold": 3,
+   "loglik": [
+    -11.185982704162598,
+    -11.867854118347168,
+    -9.060842514038086,
+    -10.091946601867676
+   ],
+   "n_tokens": [
+    3,
+    2,
+    1,
+    3
+   ],
+   "chars": [
+    8,
+    13,
+    7,
+    11
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: In the United States, windmills have been used for farming for hundreds of years. Which simple machine is the most important part of a windmill?\nAnswer:",
+   "choices": [
+    " lever",
+    " pulley",
+    " inclined plane",
+    " wheel and axle"
+   ],
+   "gold": 3,
+   "loglik": [
+    -5.096291542053223,
+    -5.695765495300293,
+    -7.743138313293457,
+    -8.884803771972656
+   ],
+   "n_tokens": [
+    1,
+    2,
+    2,
+    3
+   ],
+   "chars": [
+    5,
+    6,
+    14,
+    14
+   ],
+   "pred_char": 2,
+   "pred_token": 1,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which tools are needed to measure the effects of friction on a block of wood?\nAnswer:",
+   "choices": [
+    " meter stick, spring scale",
+    " balance, stopwatch",
+    " balance, meter stick",
+    " meter stick, stopwatch"
+   ],
+   "gold": 0,
+   "loglik": [
+    -15.215838432312012,
+    -13.420549392700195,
+    -14.431763648986816,
+    -14.321242332458496
+   ],
+   "n_tokens": [
+    5,
+    4,
+    4,
+    5
+   ],
+   "chars": [
+    25,
+    18,
+    20,
+    22
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Cells need nutrients for energy. Which system is responsible for breaking down food to provide cellular energy?\nAnswer:",
+   "choices": [
+    " digestive",
+    " excretory",
+    " circulatory",
+    " respiratory"
+   ],
+   "gold": 0,
+   "loglik": [
+    -5.322192192077637,
+    -7.715605735778809,
+    -9.133380889892578,
+    -7.9095458984375
+   ],
+   "n_tokens": [
+    1,
+    3,
+    1,
+    1
+   ],
+   "chars": [
+    9,
+    9,
+    11,
+    11
+   ],
+   "pred_char": 0,
+   "pred_token": 1,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: During which activity should a student wear goggles?\nAnswer:",
+   "choices": [
+    " writing a science report",
+    " mixing baking soda with water",
+    " measuring the length of a shadow",
+    " examining a leaf with a microscope"
+   ],
+   "gold": 1,
+   "loglik": [
+    -22.547679901123047,
+    -25.32802963256836,
+    -29.68341636657715,
+    -30.37734603881836
+   ],
+   "n_tokens": [
+    4,
+    5,
+    6,
+    6
+   ],
+   "chars": [
+    24,
+    29,
+    32,
+    34
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Bacillus thuringiensis (Bt) is a soil bacterium that is toxic to certain insects. Genes from this bacterium have been inserted into cotton to make Bt cotton. Farmers that use Bt cotton would most likely use less of which of the following?\nAnswer:",
+   "choices": [
+    " water",
+    " fertilizer",
+    " herbicide",
+    " insecticide"
+   ],
+   "gold": 3,
+   "loglik": [
+    -5.472099304199219,
+    -5.389542579650879,
+    -4.328191757202148,
+    -4.418951034545898
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    5,
+    10,
+    9,
+    11
+   ],
+   "pred_char": 3,
+   "pred_token": 2,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which human activity will help conserve Earth's natural resources?\nAnswer:",
+   "choices": [
+    " leaving the television on all day",
+    " recycling plastic bottles",
+    " cutting down trees",
+    " burning trash in the yard"
+   ],
+   "gold": 1,
+   "loglik": [
+    -24.553020477294922,
+    -12.706287384033203,
+    -10.284825325012207,
+    -23.158409118652344
+   ],
+   "n_tokens": [
+    6,
+    3,
+    3,
+    5
+   ],
+   "chars": [
+    33,
+    25,
+    18,
+    25
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which characteristic helps some animals defend themselves against predators?\nAnswer:",
+   "choices": [
+    " strong odor",
+    " poor hearing",
+    " weak eyesight",
+    " shivering"
+   ],
+   "gold": 0,
+   "loglik": [
+    -12.376937866210938,
+    -16.0272159576416,
+    -14.536160469055176,
+    -13.626952171325684
+   ],
+   "n_tokens": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chars": [
+    11,
+    12,
+    13,
+    9
+   ],
+   "pred_char": 2,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Earth orbiting the Sun causes\nAnswer:",
+   "choices": [
+    " the changing of the seasons.",
+    " daily tidal cycles.",
+    " day to become night.",
+    " the phases of the Moon."
+   ],
+   "gold": 0,
+   "loglik": [
+    -15.131667137145996,
+    -20.865917205810547,
+    -17.39031982421875,
+    -13.880416870117188
+   ],
+   "n_tokens": [
+    6,
+    4,
+    5,
+    6
+   ],
+   "chars": [
+    28,
+    19,
+    20,
+    23
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: The cycle of night and day on Earth is a result of\nAnswer:",
+   "choices": [
+    " the Moon revolving around Earth.",
+    " Earth revolving around the Sun.",
+    " the Moon rotating on its axis.",
+    " Earth rotating on its axis."
+   ],
+   "gold": 3,
+   "loglik": [
+    -13.265900611877441,
+    -8.503357887268066,
+    -14.049211502075195,
+    -8.436359405517578
+   ],
+   "n_tokens": [
+    6,
+    6,
+    7,
+    6
+   ],
+   "chars": [
+    32,
+    31,
+    30,
+    27
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: DNA technology has improved greatly in the last twenty years. Which task has been made easier by the development of DNA technology?\nAnswer:",
+   "choices": [
+    " identifying genetic disorders",
+    " determining the parts of an atom",
+    " observing distant objects in space",
+    " making very accurate measurements"
+   ],
+   "gold": 0,
+   "loglik": [
+    -12.72617244720459,
+    -25.400217056274414,
+    -24.340068817138672,
+    -19.981653213500977
+   ],
+   "n_tokens": [
+    3,
+    6,
+    5,
+    4
+   ],
+   "chars": [
+    29,
+    32,
+    34,
+    33
+   ],
+   "pred_char": 0,
+   "pred_token": 1,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which condition is necessary for metamorphic rocks to form?\nAnswer:",
+   "choices": [
+    " constant weathering and erosion",
+    " extreme pressure and heating",
+    " rapid burial of sediments",
+    " slow cooling of magma"
+   ],
+   "gold": 1,
+   "loglik": [
+    -23.416635513305664,
+    -17.15138816833496,
+    -16.921600341796875,
+    -14.22990608215332
+   ],
+   "n_tokens": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "chars": [
+    31,
+    28,
+    25,
+    21
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Some animals have behaviors that help them find food when little is available. Which best describes an animal with this type of behavior?\nAnswer:",
+   "choices": [
+    " a robin that builds a nest",
+    " an owl that calls at night",
+    " a duck that swims in water",
+    " a goose that migrates in winter"
+   ],
+   "gold": 3,
+   "loglik": [
+    -19.932918548583984,
+    -18.364620208740234,
+    -23.419137954711914,
+    -24.125024795532227
+   ],
+   "n_tokens": [
+    7,
+    6,
+    7,
+    7
+   ],
+   "chars": [
+    26,
+    26,
+    26,
+    31
+   ],
+   "pred_char": 1,
+   "pred_token": 0,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: When a rock is placed in a graduated cylinder containing water, the height of the water will\nAnswer:",
+   "choices": [
+    " decrease",
+    " increase",
+    " remain the same"
+   ],
+   "gold": 1,
+   "loglik": [
+    -2.5681066513061523,
+    -2.106501579284668,
+    -5.722521781921387
+   ],
+   "n_tokens": [
+    1,
+    1,
+    3
+   ],
+   "chars": [
+    8,
+    8,
+    15
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Through which activity do animals get the carbon that is needed for their bodies?\nAnswer:",
+   "choices": [
+    " eating",
+    " breathing",
+    " running",
+    " sleeping"
+   ],
+   "gold": 0,
+   "loglik": [
+    -6.979945659637451,
+    -9.155017852783203,
+    -16.212743759155273,
+    -12.59079360961914
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    6,
+    9,
+    7,
+    8
+   ],
+   "pred_char": 1,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: A cook touches a hot stove and quickly moves his hand away. What are the two primary body systems that work together to produce this response?\nAnswer:",
+   "choices": [
+    " Integumentary and endocrine systems",
+    " Muscular and respiratory systems",
+    " Nervous and muscular systems",
+    " Skeletal and nervous systems"
+   ],
+   "gold": 2,
+   "loglik": [
+    -12.985074996948242,
+    -12.428617477416992,
+    -6.967304706573486,
+    -8.02920150756836
+   ],
+   "n_tokens": [
+    6,
+    5,
+    4,
+    5
+   ],
+   "chars": [
+    35,
+    32,
+    28,
+    28
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Mount Arenal, a volcano in Costa Rica, is erupting. Heat is being released during the eruption. What is the source of the heat?\nAnswer:",
+   "choices": [
+    " The heat comes from the Sun.",
+    " The heat comes from pools of underground water.",
+    " The heat comes from deep within Earth.",
+    " The heat comes from decaying plants and animals."
+   ],
+   "gold": 2,
+   "loglik": [
+    -10.257706642150879,
+    -24.19046401977539,
+    -12.355423927307129,
+    -17.942026138305664
+   ],
+   "n_tokens": [
+    7,
+    9,
+    8,
+    9
+   ],
+   "chars": [
+    28,
+    47,
+    38,
+    48
+   ],
+   "pred_char": 2,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Over time, dried lava from an old volcano is worn down and broken into small pieces. When these pieces pile up and are cemented together to form new rock, how would this new rock be classified?\nAnswer:",
+   "choices": [
+    " magma",
+    " igneous",
+    " sedimentary",
+    " metamorphic"
+   ],
+   "gold": 2,
+   "loglik": [
+    -8.408858299255371,
+    -5.8045783042907715,
+    -6.114233493804932,
+    -8.093153953552246
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "chars": [
+    5,
+    7,
+    11,
+    11
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Air is composed of many different substances. Which of the following components of air is a compound rather than an element?\nAnswer:",
+   "choices": [
+    " Argon, Ar",
+    " Oxygen, O2",
+    " Water, H2O",
+    " Nitrogen, N2"
+   ],
+   "gold": 2,
+   "loglik": [
+    -13.698356628417969,
+    -9.090107917785645,
+    -12.974788665771484,
+    -10.102014541625977
+   ],
+   "n_tokens": [
+    3,
+    4,
+    5,
+    4
+   ],
+   "chars": [
+    9,
+    10,
+    10,
+    12
+   ],
+   "pred_char": 3,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: What is the smallest unit of a chemical compound that still has the properties of that compound?\nAnswer:",
+   "choices": [
+    " a nucleus",
+    " a molecule",
+    " an element",
+    " an atom"
+   ],
+   "gold": 1,
+   "loglik": [
+    -13.080299377441406,
+    -5.531340599060059,
+    -7.622989654541016,
+    -5.321063995361328
+   ],
+   "n_tokens": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chars": [
+    9,
+    10,
+    10,
+    7
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: A student is investigating in which type of soil a plant will grow best. Which should the student measure to answer the question?\nAnswer:",
+   "choices": [
+    " height of the plants",
+    " weight of the soil",
+    " amount of water used",
+    " temperature of the room"
+   ],
+   "gold": 0,
+   "loglik": [
+    -10.515782356262207,
+    -10.288572311401367,
+    -12.896954536437988,
+    -16.63564109802246
+   ],
+   "n_tokens": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "chars": [
+    20,
+    18,
+    20,
+    23
+   ],
+   "pred_char": 0,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: An animal has scales and uses only its lungs to exchange gases. What is the animal most likely to be classified as?\nAnswer:",
+   "choices": [
+    " a fish",
+    " a reptile",
+    " a mammal",
+    " an amphibian"
+   ],
+   "gold": 1,
+   "loglik": [
+    -5.6084394454956055,
+    -6.769352912902832,
+    -6.798239707946777,
+    -5.7973504066467285
+   ],
+   "n_tokens": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chars": [
+    6,
+    9,
+    8,
+    12
+   ],
+   "pred_char": 3,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Squirrels in cold climates gather and store food for winter. The squirrels sometimes bury nuts and then do not return for them. These nuts can grow to become trees. This chain of events is an example of\nAnswer:",
+   "choices": [
+    " predation",
+    " seed distribution",
+    " competition",
+    " seed fossilization"
+   ],
+   "gold": 1,
+   "loglik": [
+    -8.076238632202148,
+    -12.712908744812012,
+    -6.3442182540893555,
+    -17.454145431518555
+   ],
+   "n_tokens": [
+    1,
+    2,
+    1,
+    3
+   ],
+   "chars": [
+    9,
+    17,
+    11,
+    18
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Kurt drinks frozen fruit juice from a small cup. He measures the amount of fruit juice in the cup. Which property is Kurt measuring?\nAnswer:",
+   "choices": [
+    " density",
+    " height",
+    " temperature",
+    " volume"
+   ],
+   "gold": 3,
+   "loglik": [
+    -6.448338985443115,
+    -8.389386177062988,
+    -5.911051273345947,
+    -3.732405185699463
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    7,
+    6,
+    11,
+    6
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Leather basketballs are made for indoor use on smooth surfaces. Rubber basketballs are made for use on many different surfaces. Which of the following properties of rubber makes it better than leather for use on many different surfaces?\nAnswer:",
+   "choices": [
+    " Rubber is durable.",
+    " Rubber is lightweight.",
+    " Rubber is dark in color.",
+    " Rubber is quickly produced."
+   ],
+   "gold": 0,
+   "loglik": [
+    -10.42855453491211,
+    -11.774091720581055,
+    -16.749052047729492,
+    -25.412891387939453
+   ],
+   "n_tokens": [
+    5,
+    5,
+    7,
+    6
+   ],
+   "chars": [
+    18,
+    22,
+    24,
+    27
+   ],
+   "pred_char": 1,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: According to Newton's first law of motion, what counteracts gravity to keep a satellite in orbit?\nAnswer:",
+   "choices": [
+    " inertia",
+    " energy",
+    " friction",
+    " magnetism"
+   ],
+   "gold": 0,
+   "loglik": [
+    -5.61804723739624,
+    -10.103686332702637,
+    -6.362167835235596,
+    -10.88164234161377
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    7,
+    6,
+    8,
+    9
+   ],
+   "pred_char": 2,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which of these events is an example of a change in climate?\nAnswer:",
+   "choices": [
+    " Afternoon clouds form and block the sunlight.",
+    " A series of tornadoes occurs over a one-week period.",
+    " An overnight temperature drop causes frost to form.",
+    " The average amount of annual precipitation decreases."
+   ],
+   "gold": 3,
+   "loglik": [
+    -31.45811653137207,
+    -30.95170783996582,
+    -30.568378448486328,
+    -24.737167358398438
+   ],
+   "n_tokens": [
+    9,
+    12,
+    9,
+    8
+   ],
+   "chars": [
+    45,
+    52,
+    51,
+    53
+   ],
+   "pred_char": 3,
+   "pred_token": 1,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which object works best when reflecting light?\nAnswer:",
+   "choices": [
+    " mirror",
+    " camera",
+    " binoculars",
+    " eyeglasses"
+   ],
+   "gold": 0,
+   "loglik": [
+    -5.8253889083862305,
+    -10.147574424743652,
+    -11.758230209350586,
+    -13.313343048095703
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "chars": [
+    6,
+    6,
+    10,
+    10
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: A wetland was drained to build a mall. Two years later, there were no more toads in that area. Why did the toads disappear?\nAnswer:",
+   "choices": [
+    " The toads were destroyed by the construction equipment.",
+    " The toads died because toads cannot breathe out of water.",
+    " The toads were frightened and went into the woods.",
+    " The toads go their food from the wetland ecosystem."
+   ],
+   "gold": 3,
+   "loglik": [
+    -22.736026763916016,
+    -26.600540161132812,
+    -24.002002716064453,
+    -44.58393096923828
+   ],
+   "n_tokens": [
+    9,
+    11,
+    10,
+    10
+   ],
+   "chars": [
+    55,
+    57,
+    50,
+    51
+   ],
+   "pred_char": 0,
+   "pred_token": 2,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Pollutants, such as motor oil and gasoline, are sometimes leaked onto roads by vehicles. How do these pollutants most likely affect the environment?\nAnswer:",
+   "choices": [
+    " Storms wash the pollutants into lakes and rivers.",
+    " Animals become sick from licking the pollutants on the road.",
+    " Animals get stuck in the pollutants when they cross the road.",
+    " Winds blow the pollutants to the side of the road and harm the soil."
+   ],
+   "gold": 0,
+   "loglik": [
+    -25.81047248840332,
+    -37.77308654785156,
+    -34.68855285644531,
+    -40.588157653808594
+   ],
+   "n_tokens": [
+    10,
+    12,
+    12,
+    16
+   ],
+   "chars": [
+    49,
+    60,
+    61,
+    68
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which of these systems functions to protect and support vital organs?\nAnswer:",
+   "choices": [
+    " digestive",
+    " skeletal",
+    " nervous",
+    " excretory"
+   ],
+   "gold": 1,
+   "loglik": [
+    -8.989692687988281,
+    -9.851435661315918,
+    -7.981774806976318,
+    -10.739453315734863
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    3
+   ],
+   "chars": [
+    9,
+    8,
+    7,
+    9
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: The egg stage in the life cycle of a bird is most like which phase in the life cycle of certain types of flowers?\nAnswer:",
+   "choices": [
+    " seed",
+    " spore",
+    " pollen",
+    " immature flower"
+   ],
+   "gold": 0,
+   "loglik": [
+    -5.901484966278076,
+    -11.426265716552734,
+    -7.902554035186768,
+    -12.297385215759277
+   ],
+   "n_tokens": [
+    1,
+    2,
+    1,
+    2
+   ],
+   "chars": [
+    4,
+    5,
+    6,
+    15
+   ],
+   "pred_char": 3,
+   "pred_token": 1,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: As two continental plates collide, the edges of the plates are crumpled and uplifted. Which of these landforms is most likely a result of this type of collision?\nAnswer:",
+   "choices": [
+    " normal faults",
+    " mountain ranges",
+    " U-shaped valleys",
+    " shield volcanoes"
+   ],
+   "gold": 1,
+   "loglik": [
+    -9.856941223144531,
+    -5.51834774017334,
+    -8.020353317260742,
+    -11.59420108795166
+   ],
+   "n_tokens": [
+    2,
+    2,
+    4,
+    2
+   ],
+   "chars": [
+    13,
+    15,
+    16,
+    16
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which of the following is a chemical property of silver?\nAnswer:",
+   "choices": [
+    " malleable",
+    " white metal",
+    " conductor of heat",
+    " reacts with nitric acid"
+   ],
+   "gold": 3,
+   "loglik": [
+    -7.773955345153809,
+    -15.07203197479248,
+    -14.92889404296875,
+    -15.671205520629883
+   ],
+   "n_tokens": [
+    2,
+    2,
+    3,
+    4
+   ],
+   "chars": [
+    9,
+    11,
+    17,
+    23
+   ],
+   "pred_char": 3,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Lions tend to prey on primary consumers like zebras and gazelles. If there were a sudden decline in a population of lions, which ecological imbalance would most likely occur in the habitat?\nAnswer:",
+   "choices": [
+    " overgrazing",
+    " eutrophication",
+    " invasion by non-native species",
+    " overproduction of greenhouse gases"
+   ],
+   "gold": 0,
+   "loglik": [
+    -7.347709655761719,
+    -13.267611503601074,
+    -17.65940284729004,
+    -25.91361427307129
+   ],
+   "n_tokens": [
+    3,
+    3,
+    6,
+    5
+   ],
+   "chars": [
+    11,
+    14,
+    30,
+    34
+   ],
+   "pred_char": 2,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: As members of a food web, humans are considered to be\nAnswer:",
+   "choices": [
+    " producers.",
+    " consumers.",
+    " decomposers.",
+    " scavengers."
+   ],
+   "gold": 1,
+   "loglik": [
+    -5.514101028442383,
+    -5.152640342712402,
+    -6.671128273010254,
+    -8.569686889648438
+   ],
+   "n_tokens": [
+    2,
+    2,
+    4,
+    3
+   ],
+   "chars": [
+    10,
+    10,
+    12,
+    11
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: What is happening when rocks are broken down by both physical and chemical changes?\nAnswer:",
+   "choices": [
+    " weathering",
+    " deposition",
+    " condensation",
+    " decomposing"
+   ],
+   "gold": 0,
+   "loglik": [
+    -9.332758903503418,
+    -13.799386978149414,
+    -16.057647705078125,
+    -13.97951889038086
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "chars": [
+    10,
+    10,
+    12,
+    11
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which concept was most likely modified due to the invention of the microscope?\nAnswer:",
+   "choices": [
+    " size of subatomic particles",
+    " composition of living things",
+    " number of the moons of Jupiter",
+    " formation of sedimentary rocks"
+   ],
+   "gold": 1,
+   "loglik": [
+    -18.057350158691406,
+    -14.819490432739258,
+    -29.005107879638672,
+    -21.130252838134766
+   ],
+   "n_tokens": [
+    5,
+    4,
+    6,
+    4
+   ],
+   "chars": [
+    27,
+    28,
+    30,
+    30
+   ],
+   "pred_char": 1,
+   "pred_token": 0,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: The nervous system consists of the brain, spinal cord, and nerves that run throughout the entire body. Which of these is one function of the nervous system?\nAnswer:",
+   "choices": [
+    " supports body posture",
+    " controls body functions",
+    " supplies the blood with oxygen",
+    " carries blood to and from the heart"
+   ],
+   "gold": 1,
+   "loglik": [
+    -18.827571868896484,
+    -12.758050918579102,
+    -21.963672637939453,
+    -21.578439712524414
+   ],
+   "n_tokens": [
+    3,
+    3,
+    5,
+    7
+   ],
+   "chars": [
+    21,
+    23,
+    30,
+    35
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: What information about stars can be learned by using a spectrometer?\nAnswer:",
+   "choices": [
+    " chemical composition",
+    " distance from Earth",
+    " size",
+    " speed"
+   ],
+   "gold": 0,
+   "loglik": [
+    -10.828968048095703,
+    -14.68993854522705,
+    -10.674448013305664,
+    -13.023653984069824
+   ],
+   "n_tokens": [
+    2,
+    3,
+    1,
+    1
+   ],
+   "chars": [
+    20,
+    19,
+    4,
+    5
+   ],
+   "pred_char": 0,
+   "pred_token": 1,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: A student was given the volume and description of a substance and was asked to determine its density. What information is missing?\nAnswer:",
+   "choices": [
+    " size",
+    " mass",
+    " boiling point",
+    " melting point"
+   ],
+   "gold": 1,
+   "loglik": [
+    -9.111871719360352,
+    -4.250546932220459,
+    -12.348697662353516,
+    -12.49722671508789
+   ],
+   "n_tokens": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "chars": [
+    4,
+    4,
+    13,
+    13
+   ],
+   "pred_char": 2,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Xylem cells have very thick walls. They make up most of a tree trunk and its branches. What system in vertebrates provides the same function as the xylem cells in a tree?\nAnswer:",
+   "choices": [
+    " the skeletal system",
+    " the endocrine system",
+    " the respiratory system",
+    " the integumentary system"
+   ],
+   "gold": 0,
+   "loglik": [
+    -10.009381294250488,
+    -13.583483695983887,
+    -11.023334503173828,
+    -12.601630210876465
+   ],
+   "n_tokens": [
+    3,
+    3,
+    3,
+    5
+   ],
+   "chars": [
+    19,
+    20,
+    22,
+    24
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: At one station in a production line, a worker must drill a hole in each end of wooden boards. At the next station, another worker attaches two of the boards together using metal fasteners that fit in the holes. Which of the following processes will ensure that the wooden boards fit together with the fewest errors?\nAnswer:",
+   "choices": [
+    " placing the parts on a conveyor belt to keep them moving quickly",
+    " using a fixture to hold the boards in place as the holes are drilled",
+    " inspecting the boards after they are attached to each other",
+    " installing equipment to protect workers from debris"
+   ],
+   "gold": 1,
+   "loglik": [
+    -39.79918670654297,
+    -29.819942474365234,
+    -24.447710037231445,
+    -38.13353729248047
+   ],
+   "n_tokens": [
+    12,
+    14,
+    10,
+    7
+   ],
+   "chars": [
+    64,
+    68,
+    59,
+    51
+   ],
+   "pred_char": 2,
+   "pred_token": 1,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: A student places a ball on the ground and kicks it. The ball moves along the ground. Why does the ball move?\nAnswer:",
+   "choices": [
+    " The kick decreases the weight of the ball.",
+    " The kick applies a contact force to the ball.",
+    " The kick decreases the force of gravity acting on the ball.",
+    " The kick removes friction between the ball and the ground."
+   ],
+   "gold": 1,
+   "loglik": [
+    -21.439321517944336,
+    -23.16230583190918,
+    -22.132829666137695,
+    -21.599952697753906
+   ],
+   "n_tokens": [
+    9,
+    10,
+    12,
+    11
+   ],
+   "chars": [
+    42,
+    45,
+    59,
+    58
+   ],
+   "pred_char": 3,
+   "pred_token": 2,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Chromium is characterized by a very high melting point. Use the Periodic Table of the Elements to identify which of these elements most likely has a similar melting point.\nAnswer:",
+   "choices": [
+    " potassium",
+    " manganese",
+    " bromine",
+    " krypton"
+   ],
+   "gold": 1,
+   "loglik": [
+    -7.153093338012695,
+    -8.262162208557129,
+    -7.384699821472168,
+    -8.254858016967773
+   ],
+   "n_tokens": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "chars": [
+    9,
+    9,
+    7,
+    7
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: The bottom of the space shuttle is covered with ceramic tile. This material was chosen because it withstands\nAnswer:",
+   "choices": [
+    " moisture.",
+    " vibration.",
+    " heat.",
+    " light."
+   ],
+   "gold": 2,
+   "loglik": [
+    -12.676437377929688,
+    -10.1065673828125,
+    -5.159415245056152,
+    -13.154767036437988
+   ],
+   "n_tokens": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "chars": [
+    9,
+    10,
+    5,
+    6
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: What type of rock was the fossil most likely found in?\nAnswer:",
+   "choices": [
+    " igneous",
+    " volcanic",
+    " sedimentary",
+    " metamorphic"
+   ],
+   "gold": 2,
+   "loglik": [
+    -7.81303596496582,
+    -8.898374557495117,
+    -5.116488456726074,
+    -7.966716289520264
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "chars": [
+    7,
+    8,
+    11,
+    11
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which source produces light from nuclear energy?\nAnswer:",
+   "choices": [
+    " the Sun",
+    " a stove burner",
+    " the Moon",
+    " a light bulb"
+   ],
+   "gold": 0,
+   "loglik": [
+    -6.924032211303711,
+    -21.651153564453125,
+    -14.804727554321289,
+    -10.963010787963867
+   ],
+   "n_tokens": [
+    2,
+    3,
+    2,
+    3
+   ],
+   "chars": [
+    7,
+    14,
+    8,
+    12
+   ],
+   "pred_char": 3,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Glaciers are slow-moving sheets of ice found on land. What process occurs when glacial ice is heated to 5\u00b0 Celsius?\nAnswer:",
+   "choices": [
+    " evaporation",
+    " freezing",
+    " melting",
+    " precipitation"
+   ],
+   "gold": 2,
+   "loglik": [
+    -11.118175506591797,
+    -11.089398384094238,
+    -6.931170463562012,
+    -12.195096969604492
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    11,
+    8,
+    7,
+    13
+   ],
+   "pred_char": 3,
+   "pred_token": 2,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: What safety procedure should a student follow when a thermometer is broken during a lab experiment?\nAnswer:",
+   "choices": [
+    " tell the teacher immediately",
+    " stop the experiment immediately",
+    " sweep the glass into a biohazard container",
+    " use a paper towel to pick up the pieces"
+   ],
+   "gold": 0,
+   "loglik": [
+    -15.348807334899902,
+    -13.713685989379883,
+    -36.77418518066406,
+    -28.17338752746582
+   ],
+   "n_tokens": [
+    4,
+    4,
+    8,
+    9
+   ],
+   "chars": [
+    28,
+    31,
+    42,
+    39
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which process is most effective for separating sodium chloride from a saltwater solution?\nAnswer:",
+   "choices": [
+    " filtration",
+    " evaporation",
+    " magnetic separation",
+    " chemical separation"
+   ],
+   "gold": 1,
+   "loglik": [
+    -7.66935920715332,
+    -6.400528907775879,
+    -11.441030502319336,
+    -13.354852676391602
+   ],
+   "n_tokens": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "chars": [
+    10,
+    11,
+    19,
+    19
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: El Ni\u00f1o is a term that refers to the oceanic phenomenon in which the surface water temperatures increase. The increase in water temperature usually occurs in the tropical Pacific Ocean. Which will most likely occur as a result of this phenomenon to cause environmental changes?\nAnswer:",
+   "choices": [
+    " melting of the polar ice caps",
+    " varied atmospheric conditions",
+    " an increase in volcanic eruptions",
+    " an increase in the length of summers"
+   ],
+   "gold": 1,
+   "loglik": [
+    -11.743369102478027,
+    -21.5948429107666,
+    -12.552722930908203,
+    -18.044612884521484
+   ],
+   "n_tokens": [
+    6,
+    3,
+    5,
+    7
+   ],
+   "chars": [
+    29,
+    29,
+    33,
+    36
+   ],
+   "pred_char": 2,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Sal is looking at a map of Massachusetts. He has measured the distance, in inches, from Boston to Salem on the map. He wants to know how many actual miles the inches represent. What feature of the map should he look for?\nAnswer:",
+   "choices": [
+    " key",
+    " scale",
+    " legend",
+    " compass"
+   ],
+   "gold": 1,
+   "loglik": [
+    -9.817428588867188,
+    -6.797814846038818,
+    -10.584007263183594,
+    -8.477375984191895
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    3,
+    5,
+    6,
+    7
+   ],
+   "pred_char": 3,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which would most help pollinators find flowers that are pollinated at night?\nAnswer:",
+   "choices": [
+    " shape",
+    " color",
+    " size",
+    " fragrance"
+   ],
+   "gold": 3,
+   "loglik": [
+    -12.846468925476074,
+    -9.297181129455566,
+    -12.34862995147705,
+    -11.504947662353516
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    5,
+    5,
+    4,
+    9
+   ],
+   "pred_char": 3,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Four students tried to find out which magnet was the strongest. They each shared one idea. Which idea shows scientific thinking?\nAnswer:",
+   "choices": [
+    " We can pick the longest magnet.",
+    " We can pick the heaviest magnet.",
+    " We can measure the strength of the magnets.",
+    " We can vote for the magnet that we think is the strongest."
+   ],
+   "gold": 2,
+   "loglik": [
+    -23.90669822692871,
+    -24.295459747314453,
+    -17.923933029174805,
+    -25.087072372436523
+   ],
+   "n_tokens": [
+    7,
+    7,
+    9,
+    13
+   ],
+   "chars": [
+    31,
+    32,
+    43,
+    58
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: The crews of two boats at sea can communicate with each other by shouting. Why is it impossible for the crews of two spaceships a similar distance apart in space to do this?\nAnswer:",
+   "choices": [
+    " The sound is reflected more in space.",
+    " The pressure is too high inside the spaceships.",
+    " The spaceships are traveling faster than sound.",
+    " There is no air in space for the sound to travel through."
+   ],
+   "gold": 3,
+   "loglik": [
+    -26.83430290222168,
+    -20.79605484008789,
+    -15.875406265258789,
+    -19.262805938720703
+   ],
+   "n_tokens": [
+    8,
+    10,
+    9,
+    13
+   ],
+   "chars": [
+    37,
+    47,
+    47,
+    57
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Silica sand is a resource used in large volume in Nevada. This resource is used to make which product?\nAnswer:",
+   "choices": [
+    " tar",
+    " glass",
+    " plastic",
+    " electricity"
+   ],
+   "gold": 1,
+   "loglik": [
+    -10.40438461303711,
+    -4.576763153076172,
+    -8.507521629333496,
+    -9.70377254486084
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    3,
+    5,
+    7,
+    11
+   ],
+   "pred_char": 3,
+   "pred_token": 1,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: A student wants to find out how many different kinds of birds are found in a park. In addition to a bird identification book, the student should use ___.\nAnswer:",
+   "choices": [
+    " binoculars",
+    " goggles",
+    " a microscope",
+    " a hand lens"
+   ],
+   "gold": 0,
+   "loglik": [
+    -6.326134204864502,
+    -13.067513465881348,
+    -7.132723331451416,
+    -9.108270645141602
+   ],
+   "n_tokens": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "chars": [
+    10,
+    7,
+    12,
+    11
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which of these is a threat to the survival of an ecosystem?\nAnswer:",
+   "choices": [
+    " predator-prey population cycles",
+    " less biomass at higher levels of the food web",
+    " a shrinking variety of animal and plant species",
+    " competition among some consumer populations"
+   ],
+   "gold": 2,
+   "loglik": [
+    -22.898120880126953,
+    -30.690906524658203,
+    -27.940731048583984,
+    -33.69085693359375
+   ],
+   "n_tokens": [
+    5,
+    9,
+    8,
+    5
+   ],
+   "chars": [
+    31,
+    45,
+    47,
+    43
+   ],
+   "pred_char": 2,
+   "pred_token": 1,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: A few types of birds live in the same ecosystem. Which of these characteristics would most likely affect how they compete with each other for food?\nAnswer:",
+   "choices": [
+    " the types of nests they build",
+    " the lengths of their tails",
+    " the shapes of their beaks",
+    " the colors of their feathers"
+   ],
+   "gold": 2,
+   "loglik": [
+    -17.22362518310547,
+    -19.2617244720459,
+    -14.026751518249512,
+    -14.276841163635254
+   ],
+   "n_tokens": [
+    6,
+    5,
+    6,
+    5
+   ],
+   "chars": [
+    29,
+    26,
+    25,
+    28
+   ],
+   "pred_char": 3,
+   "pred_token": 2,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: The teeth of a carnivore are MOSTLY -\nAnswer:",
+   "choices": [
+    " pointed",
+    " rounded",
+    " wide",
+    " flat"
+   ],
+   "gold": 0,
+   "loglik": [
+    -6.373106479644775,
+    -9.710211753845215,
+    -9.49347972869873,
+    -5.963428974151611
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    7,
+    7,
+    4,
+    4
+   ],
+   "pred_char": 0,
+   "pred_token": 3,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: One solar day on Jupiter lasts only 9 hours and 50 minutes. What causes a solar day?\nAnswer:",
+   "choices": [
+    " diameter of the planet",
+    " rotational speed of the planet",
+    " speed of a planet in orbit around the sun",
+    " diameter of the orbit of a planet around the sun"
+   ],
+   "gold": 1,
+   "loglik": [
+    -19.071998596191406,
+    -16.48474884033203,
+    -23.846769332885742,
+    -27.327150344848633
+   ],
+   "n_tokens": [
+    4,
+    5,
+    9,
+    10
+   ],
+   "chars": [
+    22,
+    30,
+    41,
+    48
+   ],
+   "pred_char": 1,
+   "pred_token": 2,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which statement describes the most likely effect of transformation on bacteria such as E. coli?\nAnswer:",
+   "choices": [
+    " Transformed bacteria express a new protein product.",
+    " Transformed bacteria have multiple chromosomes.",
+    " Transformed bacteria reproduce more quickly.",
+    " Transformed bacteria become a new species."
+   ],
+   "gold": 0,
+   "loglik": [
+    -24.83058738708496,
+    -22.38115692138672,
+    -17.751296997070312,
+    -18.913049697875977
+   ],
+   "n_tokens": [
+    9,
+    7,
+    7,
+    8
+   ],
+   "chars": [
+    51,
+    47,
+    44,
+    42
+   ],
+   "pred_char": 2,
+   "pred_token": 3,
+   "pred_raw": 2,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: Which statement best describes the development of a human embryo?\nAnswer:",
+   "choices": [
+    " A single cell becomes many cells.",
+    " Each cell has a different function.",
+    " Many cells combine to form one cell.",
+    " All the cells have the same function."
+   ],
+   "gold": 0,
+   "loglik": [
+    -16.717830657958984,
+    -16.496383666992188,
+    -21.680431365966797,
+    -18.814470291137695
+   ],
+   "n_tokens": [
+    7,
+    7,
+    8,
+    8
+   ],
+   "chars": [
+    33,
+    35,
+    36,
+    37
+   ],
+   "pred_char": 1,
+   "pred_token": 3,
+   "pred_raw": 1,
+   "lm_eval_acc_norm": 0.0
+  },
+  {
+   "question": "Question: The life cycle of a beetle is similar to the butterfly. Which process changes the beetle from larva to adult?\nAnswer:",
+   "choices": [
+    " molting",
+    " migration",
+    " photosynthesis",
+    " metamorphosis"
+   ],
+   "gold": 3,
+   "loglik": [
+    -5.6403398513793945,
+    -9.931640625,
+    -8.919878005981445,
+    -3.6335337162017822
+   ],
+   "n_tokens": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    7,
+    9,
+    14,
+    13
+   ],
+   "pred_char": 3,
+   "pred_token": 0,
+   "pred_raw": 3,
+   "lm_eval_acc_norm": 1.0
+  },
+  {
+   "question": "Question: Which of the following colors of visible light has the longest wavelength?\nAnswer:",
+   "choices": [
+    " red",
+    " blue",
+    " green",
+    " orange"
+   ],
+   "gold": 0,
+   "loglik": [
+    -4.488970756530762,
+    -5.205805778503418,
+    -6.191166877746582,
+    -6.570557594299316
+   ],
+   "n_tokens": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chars": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "pred_char": 3,
+   "pred_token": 0,
+   "pred_raw": 0,
+   "lm_eval_acc_norm": 0.0
+  }
+ ]
+}

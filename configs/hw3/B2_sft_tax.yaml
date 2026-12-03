@@ -1,0 +1,23 @@
+# HW3 task 3 "alignment tax": the task 1 benchmarks (same tasks, limits, scoring as B2_hw3.yaml) on
+# SmolLM2-135M + each SFT LoRA adapter (3 ranks x 2 seeds). Compare with SmolLM2-135M in hw3_base.
+name: hw3_sft
+out_dir: outputs/hw3/benchmarks
+batch_size: 8
+device: auto
+models:
+  - {name: SFT-r4-s1337,  hf: HuggingFaceTB/SmolLM2-135M, peft: outputs/hw3/sft/r4_s1337/adapter,  dtype: float32}
+  - {name: SFT-r16-s1337, hf: HuggingFaceTB/SmolLM2-135M, peft: outputs/hw3/sft/r16_s1337/adapter, dtype: float32}
+  - {name: SFT-r64-s1337, hf: HuggingFaceTB/SmolLM2-135M, peft: outputs/hw3/sft/r64_s1337/adapter, dtype: float32}
+  - {name: SFT-r4-s42,    hf: HuggingFaceTB/SmolLM2-135M, peft: outputs/hw3/sft/r4_s42/adapter,    dtype: float32}
+  - {name: SFT-r16-s42,   hf: HuggingFaceTB/SmolLM2-135M, peft: outputs/hw3/sft/r16_s42/adapter,   dtype: float32}
+  - {name: SFT-r64-s42,   hf: HuggingFaceTB/SmolLM2-135M, peft: outputs/hw3/sft/r64_s42/adapter,   dtype: float32}
+task_groups:
+  knowledge:
+    tasks: [arc_easy, arc_challenge, hellaswag, mmlu]
+    num_fewshot: 0
+    limit: 300
+  math:
+    tasks: [gsm8k]
+    num_fewshot: 5
+    limit: 100
+    gen_kwargs: max_new_tokens=256
